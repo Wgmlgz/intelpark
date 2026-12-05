@@ -1,0 +1,14 @@
+**
+!requirements.txt
+!intelpark/
+!intelpark/*.py
+!intelpark/web/
+!intelpark/web/**
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+frontend/.env*
+frontend/next-env.d.ts

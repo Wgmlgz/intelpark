@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    user: "${INTELPARK_UID:-1000}:${INTELPARK_GID:-1000}"
+    ports:
+      - "${INTELPARK_BIND:-127.0.0.1}:${INTELPARK_PORT:-8080}:8080"
+    environment:
+      INTELPARK_MODE: ${INTELPARK_MODE:-demo}
+      INTELPARK_API_TOKEN: ${INTELPARK_API_TOKEN:?Set INTELPARK_API_TOKEN in .env or your shell}
+      INTELPARK_CONFIG_FILE: /config/.env
+    volumes:
+      - type: bind
+        source: ./.intelpark
+        target: /config
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+

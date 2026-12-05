@@ -1,0 +1,12 @@
+/.analysis/
+/.env
+/.env.intelpark
+/.intelpark/
+/sources/*.apk
+/sources/*.xapk
+__pycache__/
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
+/frontend/*.tsbuildinfo
+/frontend/next-env.d.ts

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+REA_JADX_MCP_JAR=${REA_JADX_MCP_JAR:-$project_dir/.analysis/tools/jadx-headless-mcp-0.7.1-all.jar}
+if [ -z "${JAVA_HOME:-}" ] && [ -x /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java ]; then
+    JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home
+    export JAVA_HOME
+fi
+export REA_JADX_MCP_JAR
+exec npx -y rea-agents@6.8.0 "$@"

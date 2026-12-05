@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  validate:
+    desc: Validate the root Compose configuration
+    cmds:
+      - docker compose config -q
+
+  status:
+    desc: Show the root Compose services, including stopped ones
+    cmds:
+      - docker compose ps -a
+
+  up:
+    desc: Start the three root Compose services
+    cmds:
+      - docker compose up -d
+
+  down:
+    desc: Stop and remove the three root services (bind-mounted data remains)
+    cmds:
+      - docker compose down
